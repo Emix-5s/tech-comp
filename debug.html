@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug - Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/debug.css">
+</head>
+<body>
+<header>
+  <h1>Debug</h1>
+  <a href="index.html">menu</a>
+  <a href="game.html">game</a>
+  <a href="game.html?load=1">game (load save)</a>
+</header>
+
+<main>
+  <section>
+    <h2>Environment</h2>
+    <table id="envTable"></table>
+  </section>
+
+  <section>
+    <h2>Story</h2>
+    <div id="storyStats"></div>
+    <div class="row">
+      <label>jump to <select id="jumpLabel"></select></label>
+    </div>
+    <div class="row" id="jumpVars"></div>
+    <div class="row">
+      <label><input type="checkbox" id="jumpFast" checked> instant text</label>
+      <button id="jumpGo">Jump in game</button>
+    </div>
+    <div class="row">
+      <button id="runPaths">Play every path</button>
+    </div>
+    <pre id="pathsOut"></pre>
+  </section>
+
+  <section>
+    <h2>Save</h2>
+    <div id="saveInfo"></div>
+    <textarea id="saveBox" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="saveWrite">Write</button>
+      <button id="saveReload">Reload</button>
+      <button id="saveDelete">Delete</button>
+      <a href="game.html?load=1">open in game</a>
+    </div>
+    <div id="saveMsg"></div>
+  </section>
+
+  <section>
+    <h2>Stored values</h2>
+    <table id="storageTable"></table>
+    <div class="row">
+      <button id="soundFlip">Flip sound (now <span id="soundNow"></span>)</button>
+      <button id="wipeAll">Clear all aster_ keys</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sound</h2>
+    <div class="row" id="soundBtns"></div>
+    <div id="soundMsg"></div>
+  </section>
+
+  <section>
+    <h2>Missing texture</h2>
+    <div class="row">
+      <img class="demo" src="images/does_not_exist.png" alt="">
+      <div class="demoTile"></div>
+    </div>
+    <div>left: an image that does not exist. right: the tile used for backgrounds.</div>
+  </section>
+
+  <section class="wide">
+    <h2>Assets <span id="assetSummary"></span></h2>
+    <table id="assetTable"></table>
+  </section>
+</main>
+
+<script src="js/missing.js"></script>
+<script src="js/store.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/story.js"></script>
+<script src="js/debug.js"></script>
+</body>
+</html>

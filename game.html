@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preload" as="image" href="gui/Choice_select.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="screen">
+  <div class="bgl" id="bgA"></div>
+  <div class="bgl" id="bgB"></div>
+  <img id="sprite" alt="">
+  <div id="caption"></div>
+
+  <div id="bar">
+    <span id="note"></span>
+    <a class="btn small" href="index.html">
+      <img class="off" src="gui/Menu_deselect.png" alt="Menu">
+      <img class="on" src="gui/Menu_select.png" alt="">
+    </a>
+    <button class="btn small" id="saveBtn">
+      <img class="off" src="gui/Save_deselect.png" alt="Save">
+      <img class="on" src="gui/Save_select.png" alt="">
+    </button>
+    <button class="btn small" id="loadBtn">
+      <img class="off" src="gui/Load_deselect.png" alt="Load">
+      <img class="on" src="gui/Load_select.png" alt="">
+    </button>
+    <button class="btn small" id="soundBtn"></button>
+  </div>
+
+  <div id="choices"></div>
+
+  <div id="box">
+    <div id="who"></div>
+    <p id="line"></p>
+    <div id="arrow"></div>
+  </div>
+</div>
+
+<script src="js/missing.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/assets.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/walk3d.js"></script>
+<script src="js/story.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="bg" style="background-image: url(images/smp_club2_day1.webp)"></div>
+<img class="hero left" src="images/Aster_netural.png" alt="">
+<img class="hero right" src="images/Miu_netural.png" alt="">
+
+<main>
+  <h1>Aster</h1>
+
+  <a class="art" href="game.html">
+    <img class="off" src="gui/Play_deselect.png" alt="Play">
+    <img class="on" src="gui/Play_select.png" alt="">
+  </a>
+  <a class="art" href="settings.html">
+    <img class="off" src="gui/Settings_deselect.png" alt="Settings">
+    <img class="on" src="gui/Settings_select.png" alt="">
+  </a>
+
+  <a class="btn" id="continue" href="game.html?load=1" hidden>
+    <img class="off" src="gui/Continue_deselect.png" alt="Continue">
+    <img class="on" src="gui/Continue_select.png" alt="">
+  </a>
+</main>
+
+<audio id="theme" src="audio/menu_theme.ogg" loop></audio>
+
+<script src="js/missing.js"></script>
+<script src="js/store.js"></script>
+<script>
+if (hasSave()) document.getElementById("continue").hidden = false;
+
+var theme = document.getElementById("theme");
+theme.volume = 0.6;
+
+function startTheme() {
+  if (soundOn()) theme.play().catch(function () {});
+}
+startTheme();
+
+function firstTouch() {
+  document.removeEventListener("click", firstTouch);
+  document.removeEventListener("keydown", firstTouch);
+  if (theme.paused) startTheme();
+}
+document.addEventListener("click", firstTouch);
+document.addEventListener("keydown", firstTouch);
+</script>
+</body>
+</html>

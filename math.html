@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra Practice - Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="page">
+<div class="bg" style="background-image: url(images/smp_classroom1_day1.webp)"></div>
+
+<main class="page-main">
+  <header class="page-head">
+    <span class="tag">Algebra 1 Practice</span>
+    <h1 class="sub page-title">Distributive Property &amp; Combining Like Terms</h1>
+    <p class="intro">
+      Simplify each one. Spacing and term order don't matter, so <code>2x + 5</code> and <code>5 + 2x</code> both count.
+    </p>
+  </header>
+
+  <div id="score-banner" class="panel banner" hidden>
+    <h2 id="score-title">Score</h2>
+    <p id="score-subtitle"></p>
+    <div class="score">
+      <span id="score-fraction">0 / 6</span>
+      <small id="score-percent">0%</small>
+    </div>
+  </div>
+
+  <div id="notice" class="panel notice" hidden>
+    <span id="notice-text"></span>
+    <button type="button" class="link-btn" id="dismiss-btn">Dismiss</button>
+  </div>
+
+  <form id="quiz-form" novalidate>
+    <div id="questions"></div>
+
+    <div class="actions">
+      <button type="submit" class="quiz-btn">Grade My Quiz</button>
+      <button type="button" class="quiz-btn alt" id="reset-btn">Reset / Try Again</button>
+    </div>
+  </form>
+
+  <div class="actions">
+    <a class="btn" id="back-link" href="index.html">
+      <img class="off" src="gui/Back_deselect.png" alt="Back">
+      <img class="on" src="gui/Back_select.png" alt="">
+    </a>
+  </div>
+
+  <footer class="foot">
+    Press <kbd>Enter</kbd> to grade.
+  </footer>
+</main>
+
+<script src="js/missing.js"></script>
+<script>
+const quizQuestions = [
+  {
+    id: 1,
+    badge: "Combining Like Terms",
+    instruction: "Combine Like Terms:",
+    expression: "m + m + m + m + m",
+    placeholder: "e.g., 3m",
+    acceptedAnswers: ["5m", "5*m", "m5"],
+    displayAnswer: "5m",
+    steps: [
+      "Each <span class='m'>m</span> has an invisible coefficient of <span class='m'>1</span>: <span class='m'>1m + 1m + 1m + 1m + 1m</span>.",
+      "Add the coefficients together: <span class='m'>1 + 1 + 1 + 1 + 1 = 5</span>.",
+      "Keep the variable <span class='m'>m</span> to get <span class='m good'>5m</span>."
+    ]
+  },
+  {
+    id: 2,
+    badge: "Distributive Property + Like Terms",
+    instruction: "Use Distributive Property AND then Combine Like Terms:",
+    expression: "7(m + 2) – 4m + 8 + m",
+    placeholder: "e.g., 3m + 10",
+    acceptedAnswers: ["4m+22", "22+4m"],
+    displayAnswer: "4m + 22",
+    steps: [
+      "<b>Step 1 (Distribute):</b> Multiply <span class='m'>7</span> by each term inside the parentheses: <span class='m'>7(m) + 7(2) = 7m + 14</span>.",
+      "Rewrite the full expression: <span class='m'>7m + 14 – 4m + 8 + m</span>.",
+      "<b>Step 2 (Group like terms):</b> Group the <span class='m'>m</span> terms (<span class='m'>7m – 4m + 1m = 4m</span>) and the constants (<span class='m'>14 + 8 = 22</span>).",
+      "Combine them to get <span class='m good'>4m + 22</span> (or <span class='m'>22 + 4m</span>)."
+    ]
+  },
+  {
+    id: 3,
+    badge: "Distributive Property",
+    instruction: "Use Distributive Property to find an equivalent expression:",
+    expression: "4(9 + y)",
+    placeholder: "e.g., 12 + 3y",
+    acceptedAnswers: ["36+4y", "4y+36"],
+    displayAnswer: "36 + 4y",
+    steps: [
+      "Multiply the outside number <span class='m'>4</span> by each term inside the parentheses.",
+      "First term: <span class='m'>4 × 9 = 36</span>.",
+      "Second term: <span class='m'>4 × y = 4y</span>.",
+      "Put them together: <span class='m good'>36 + 4y</span> (or <span class='m'>4y + 36</span>)."
+    ]
+  },
+  {
+    id: 4,
+    badge: "Combining Like Terms",
+    instruction: "Combine Like Terms:",
+    expression: "x + 6x + 5 + 2x + 7",
+    placeholder: "e.g., 5x + 8",
+    acceptedAnswers: ["9x+12", "12+9x"],
+    displayAnswer: "9x + 12",
+    steps: [
+      "<b>Step 1:</b> Combine all the <span class='m'>x</span> terms: <span class='m'>1x + 6x + 2x = 9x</span>.",
+      "<b>Step 2:</b> Combine all the constant numbers: <span class='m'>5 + 7 = 12</span>.",
+      "Write the simplified expression: <span class='m good'>9x + 12</span> (or <span class='m'>12 + 9x</span>)."
+    ]
+  },
+  {
+    id: 5,
+    badge: "Bonus • Distributive Property + Like Terms",
+    bonus: true,
+    instruction: "Use Distributive Property AND then Combine Like Terms:",
+    expression: "3(2k + 5) + 4k – 6",
+    placeholder: "e.g., 8k + 4",
+    acceptedAnswers: ["10k+9", "9+10k"],
+    displayAnswer: "10k + 9",
+    steps: [
+      "<b>Step 1 (Distribute):</b> Multiply <span class='m'>3</span> across <span class='m'>(2k + 5)</span>: <span class='m'>3(2k) + 3(5) = 6k + 15</span>.",
+      "Rewrite the expression: <span class='m'>6k + 15 + 4k – 6</span>.",
+      "<b>Step 2 (Combine like terms):</b> Combine <span class='m'>6k + 4k = 10k</span>, and subtract the constants <span class='m'>15 – 6 = 9</span>.",
+      "Final answer: <span class='m good'>10k + 9</span> (or <span class='m'>9 + 10k</span>)."
+    ]
+  },
+  {
+    id: 6,
+    badge: "Bonus • Multiple Variables",
+    bonus: true,
+    instruction: "Combine Like Terms:",
+    expression: "8a + 3b – 2a + 5b",
+    placeholder: "e.g., 4a + 7b",
+    acceptedAnswers: ["6a+8b", "8b+6a"],
+    displayAnswer: "6a + 8b",
+    steps: [
+      "<b>Step 1:</b> Group and combine the <span class='m'>a</span> terms: <span class='m'>8a – 2a = 6a</span>.",
+      "<b>Step 2:</b> Group and combine the <span class='m'>b</span> terms: <span class='m'>3b + 5b = 8b</span>.",
+      "Since <span class='m'>a</span> and <span class='m'>b</span> are different variables, they cannot be combined further: <span class='m good'>6a + 8b</span>."
+    ]
+  }
+];
+
+function normalizeExpression(raw) {
+  if (!raw) return "";
+  return raw
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[–—−]/g, "-")
+    .replace(/\*/g, "")
+    .replace(/^\+/, "")
+    .replace(/\+-/g, "-")
+    .replace(/-\+/g, "-");
+}
+
+const $ = (id) => document.getElementById(id);
+
+function renderQuiz() {
+  const box = $("questions");
+  box.innerHTML = "";
+  quizQuestions.forEach((q, index) => {
+    box.insertAdjacentHTML("beforeend", `
+      <div id="card-${q.id}" class="panel question">
+        <div class="question-head">
+          <div class="question-left">
+            <span class="num">${index + 1}</span>
+            <span class="topic ${q.bonus ? "bonus" : ""}">${q.badge}</span>
+          </div>
+          <span id="pill-${q.id}" hidden></span>
+        </div>
+        <p class="prompt">${q.instruction}</p>
+        <span class="expr">${q.expression}</span>
+        <label class="label" for="input-${q.id}">Your simplified answer</label>
+        <input class="answer" type="text" id="input-${q.id}" name="question-${q.id}"
+          autocomplete="off" spellcheck="false" placeholder="${q.placeholder}"
+          oninput="clearValidation(${q.id})">
+        <div id="feedback-${q.id}" class="feedback" hidden></div>
+      </div>
+    `);
+  });
+}
+
+function clearValidation(id) {
+  $(`input-${id}`).classList.remove("is-empty");
+}
+
+function showNotice(message) {
+  $("notice-text").textContent = message;
+  $("notice").hidden = false;
+  $("notice").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function hideNotice() {
+  $("notice").hidden = true;
+}
+
+function gradeQuiz(event) {
+  if (event) event.preventDefault();
+  hideNotice();
+
+  const empty = quizQuestions.filter((q) => !$(`input-${q.id}`).value.trim());
+  if (empty.length > 0) {
+    const n = empty.length;
+    showNotice(`You still have ${n} unanswered ${n === 1 ? "question" : "questions"}. Please fill in all boxes before grading!`);
+    empty.forEach((q) => $(`input-${q.id}`).classList.add("is-empty"));
+    return;
+  }
+
+  let correct = 0;
+
+  quizQuestions.forEach((q) => {
+    const input = $(`input-${q.id}`);
+    const card = $(`card-${q.id}`);
+    const pill = $(`pill-${q.id}`);
+    const feedback = $(`feedback-${q.id}`);
+    const isCorrect = q.acceptedAnswers.includes(normalizeExpression(input.value));
+
+    card.classList.remove("is-correct", "is-wrong");
+    input.classList.remove("is-correct", "is-wrong", "is-empty");
+    pill.hidden = false;
+    feedback.hidden = false;
+
+    if (isCorrect) {
+      correct++;
+      card.classList.add("is-correct");
+      input.classList.add("is-correct");
+      pill.className = "pill ok";
+      pill.textContent = "Correct";
+      feedback.innerHTML = `
+        <div class="box ok">
+          Correct: <span class="chip">${q.displayAnswer}</span>
+        </div>`;
+    } else {
+      card.classList.add("is-wrong");
+      input.classList.add("is-wrong");
+      pill.className = "pill bad";
+      pill.textContent = "Incorrect";
+      const steps = q.steps.map((s) => `<li>${s}</li>`).join("");
+      feedback.innerHTML = `
+        <div class="box bad">
+          <div class="head">
+            <b>Missed it. Here's how:</b>
+            <span>Answer: <span class="chip">${q.displayAnswer}</span></span>
+          </div>
+          <ul>${steps}</ul>
+        </div>`;
+    }
+  });
+
+  try { localStorage.setItem("aster_math_score", String(correct)); } catch (e) {}
+  const total = quizQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  const banner = $("score-banner");
+  banner.classList.remove("perfect", "good", "keep");
+
+  if (pct === 100) {
+    banner.classList.add("perfect");
+    $("score-title").textContent = "All six. Nice.";
+    $("score-subtitle").textContent = "Every answer checked out.";
+  } else if (pct >= 70) {
+    banner.classList.add("good");
+    $("score-title").textContent = "Solid work.";
+    $("score-subtitle").textContent = "Read the steps under the ones you missed.";
+  } else {
+    banner.classList.add("keep");
+    $("score-title").textContent = "Keep at it.";
+    $("score-subtitle").textContent = "Go through the steps below, then hit Reset to try again.";
+  }
+
+  $("score-fraction").textContent = `${correct} / ${total}`;
+  $("score-percent").textContent = `${pct}%`;
+  banner.hidden = false;
+  banner.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetQuiz() {
+  hideNotice();
+  $("score-banner").hidden = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("quiz-form").addEventListener("submit", gradeQuiz);
+$("reset-btn").addEventListener("click", resetQuiz);
+$("dismiss-btn").addEventListener("click", hideNotice);
+if (new URLSearchParams(location.search).get("return") === "1") {
+  $("back-link").href = "game.html?load=1";
+}
+renderQuiz();
+</script>
+</body>
+</html>

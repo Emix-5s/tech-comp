@@ -1,0 +1,35 @@
+HOW IT WORKS
+
+Pages
+- index.html is the main menu. Play goes to game.html, Settings goes to settings.html.
+- game.html is the game. It loads the story, the engine and the asset lists.
+- settings.html has sound on/off, delete save, and links to how-to and debug.
+- howto.html shows the rules and goal.
+- debug.html is a developer tool for checking paths, assets, saves and sound. It can be deleted without breaking the game.
+
+Story
+js/story.js is one long list of steps that the game reads from top to bottom. Each step has a type:
+- say: a named character speaks
+- narrate: a line with no speaker
+- scene: changes the background and optional caption
+- show / hide: puts a character sprite on or off screen
+- sound: plays a sound effect
+- set: stores a value, such as a choice the player made
+- menu: shows choice buttons
+- label and jump: name a spot in the story and move to it
+- if: branches based on a stored value
+
+Engine
+js/game.js walks the list. It stops on every line that needs a click, and waits there until the player picks a choice or advances. Each choice writes a value with set. Later if steps read those values to decide what happens. The result at the end depends on whether the player studied for the test.
+
+Asset lists
+js/assets.js maps names like bedroom_day or Miu_neutral to file paths. Story steps use these names, so the story never needs to know file paths.
+
+Saves
+Save writes the current step number and stored values to the browser's localStorage as JSON. Load reads them back and redraws the background and sprite for that step, so a loaded game looks the same as when it was saved.
+
+Missing files
+js/missing.js replaces any image that fails to load with a purple and black checkerboard, so a missing file is visible instead of breaking the page.
+
+Testing
+Every combination of choices (128 in total) was run through the story and reaches the ending. The game was also played in a headless Chromium browser with no errors, and save, reload and load were checked.

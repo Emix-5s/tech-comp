@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="bg" style="background-image: url(images/smp_club2_day1.webp)"></div>
+
+<main>
+  <h1 class="sub">Settings</h1>
+
+  <div class="stack">
+    <button class="btn" id="sound"></button>
+    <button class="btn" id="wipe">
+      <img class="off" src="gui/Delete_deselect.png" alt="Delete save">
+      <img class="on" src="gui/Delete_select.png" alt="">
+    </button>
+  </div>
+
+  <p id="msg"></p>
+
+  <a class="btn small" href="howto.html">
+    <img class="off" src="gui/HowTo_deselect.png" alt="How to play">
+    <img class="on" src="gui/HowTo_select.png" alt="">
+  </a>
+
+  <a class="btn small" href="debug.html">
+    <img class="off" src="gui/Debug_deselect.png" alt="Debug">
+    <img class="on" src="gui/Debug_select.png" alt="">
+  </a>
+
+  <a class="btn" id="back" href="index.html">
+    <img class="off" src="gui/Back_deselect.png" alt="Back">
+    <img class="on" src="gui/Back_select.png" alt="">
+  </a>
+</main>
+
+<script src="js/missing.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+var soundBtn = document.getElementById("sound");
+var wipeBtn = document.getElementById("wipe");
+var msg = document.getElementById("msg");
+
+function draw() {
+  fillImgBtn(soundBtn, soundOn() ? "SoundOn" : "SoundOff", soundOn() ? "Sound: On" : "Sound: Off");
+  wipeBtn.disabled = !hasSave();
+  msg.textContent = hasSave() ? "" : "No saved game right now.";
+}
+
+soundBtn.onclick = function () {
+  setSound(!soundOn());
+  draw();
+};
+
+wipeBtn.onclick = function () {
+  if (confirm("Delete your saved game?")) {
+    store.del(SAVE_KEY);
+    draw();
+  }
+};
+
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+CREDITS AND PERMISSIONS
+Aster - a day in middle school
+
+Written by Emin Osmanovic.
+
+MAIN-TO-NOTE
+- Story text, choices and branching (js/story.js)
+- Game engine, menus, settings, how-to and save system (js/game.js, js/ui.js, js/store.js, js/assets.js, js/missing.js)
+- Stylesheets (css/)
+- Button art: gui/*_deselect.png and gui/*_select.png, using the Fredoka One font and colors taken from the Play and Settings art
+- Missing-texture checkerboard: images/missing.png and images/missing_sprite.png
+
+CHARACTER ART
+- images/Aster_netural.png and images/Miu_netural.png were made by me in the Mannequin Character Generator demo. (a steam thing, based on inochi 2d/3d)
+- favicon.ico is cropped from the Aster sprite.
+
+BACKGROUNDS
+- Files: pra_a1_day1, 15mins, smp_front_day1, smp_front_evening1, smp_classroom1_day1, smp_classroom2_day1, smp_classroom3_day1, smp_club1_day1, smp_club2_day1, smp_hallway_day1, smp_hallway11_day1, smp_roof_day1 (all .webp in images/)
+- Source: "Free Visual Novel Backgrounds - School Mini Pack 1" by Potat0Master
+  https://potat0master.itch.io/free-visual-novel-backgrounds-school-mini-pack-1
+- License: royalty-free for personal and commercial projects. Credit is not required but appreciated. Images may not be resold or distributed on their own.
+
+
+SOUND EFFECTS
+- audio/bell.ogg
+  Source: https://pixabay.com/sound-effects/film-special-effects-school-bell-310293/
+- audio/bus.ogg
+  Source: https://pixabay.com/sound-effects/city-bus-engine-looped-88729/
+- Both are from Pixabay. Pixabay's content license allows use without attribution. Credit is listed here anyway.
+
+MENU THEME
+- audio/menu_theme.ogg, "Maximalist" by Seb's 400 Comp (rai)
+
+
+FONT
+- Fredoka One, used under the SIL Open Font License 1.1. License text is in fonts/OFL.txt.

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Aster</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="page">
+<div class="bg" style="background-image: url(images/smp_club2_day1.webp)"></div>
+
+<main class="page-main">
+  <h1 class="sub page-title">About</h1>
+
+  <div class="panel about-body">
+    <p>This game was made with GameMaker Studio.</p>
+    <p>Any assets that I didn't make are credited in <code>CREDITS.txt</code>.</p>
+    <p>Also on GitHub: <span class="m">[Put link here]</span></p>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="index.html">
+      <img class="off" src="gui/Back_deselect.png" alt="Back">
+      <img class="on" src="gui/Back_select.png" alt="">
+    </a>
+    <button type="button" class="quiz-btn alt" id="close-btn">Close</button>
+  </div>
+</main>
+
+<script>
+document.getElementById("close-btn").addEventListener("click", function () {
+  window.close();
+  setTimeout(function () { location.href = "index.html"; }, 150);
+});
+</script>
+</body>
+</html>
